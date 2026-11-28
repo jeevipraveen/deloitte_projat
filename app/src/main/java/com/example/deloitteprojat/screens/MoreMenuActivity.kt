@@ -7,7 +7,9 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.deloitteprojat.R
 import android.content.Intent
+import android.widget.LinearLayout
 import android.widget.Toast
+import com.example.deloitteprojat.Screns2.ServiceRequestActivity2
 import com.example.deloitteprojat.adapters.MoreMenuAdapter
 import com.example.deloitteprojat.modules.MenuModel
 
@@ -15,6 +17,8 @@ class MoreMenuActivity : AppCompatActivity() {
 
     private lateinit var ivBack: ImageView
     private lateinit var rvMenu: RecyclerView
+    private lateinit var setting: LinearLayout
+    private lateinit var help: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,9 +26,17 @@ class MoreMenuActivity : AppCompatActivity() {
 
         ivBack = findViewById(R.id.ivBack1)
         rvMenu = findViewById(R.id.rvMenu)
+        setting = findViewById(R.id.settings)
+        help = findViewById(R.id.help)
 
         ivBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
+        }
+        setting.setOnClickListener {
+            startActivity(Intent(this, SettingActivity::class.java))
+        }
+        help.setOnClickListener {
+            startActivity(Intent(this, HelpActivity::class.java))
         }
 
         rvMenu.layoutManager = GridLayoutManager(this, 4)
@@ -60,7 +72,7 @@ class MoreMenuActivity : AppCompatActivity() {
                 }
 
                 "Service\nRequest" -> {
-                    startActivity(Intent(this, ServiceQulaityActivity::class.java))
+                    startActivity(Intent(this, ServiceRequestActivity2::class.java))
                 }
 
                 "Activities" -> {

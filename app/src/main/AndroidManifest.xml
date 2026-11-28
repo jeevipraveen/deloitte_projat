@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,6 +14,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Deloitteprojat"
         tools:targetApi="31">
+        <activity
+            android:name=".Screns2.LeadDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.LeadListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.SerachActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.MyportFolioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.ServiceRequestActivity2"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.OpportinitesActivity2"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.MeattingDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.Customer360Activity2"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.DashboardActivity"
+            android:exported="false" />
         <activity
             android:name=".screens.PrivasyActivity"
             android:exported="false" />

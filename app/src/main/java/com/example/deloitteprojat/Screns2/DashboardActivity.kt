@@ -1,0 +1,124 @@
+package com.example.deloitteprojat.Screns2
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.LinearLayout
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
+import com.example.deloitteprojat.R
+import com.example.deloitteprojat.screens.ActivityTaskActivity
+import com.example.deloitteprojat.screens.CreatLeadActivity
+import com.example.deloitteprojat.screens.MoreMenuActivity
+import com.example.deloitteprojat.screens.NotificationActivity
+import com.example.deloitteprojat.screens.ServiceQulaityActivity
+import com.example.deloitteprojat.screens.customer360Activity
+import com.example.deloitteprojat.viewModel.DashboardViewModel
+import com.google.android.material.bottomnavigation.BottomNavigationView
+
+class DashboardActivity : AppCompatActivity() {
+    private lateinit var viewModel: DashboardViewModel
+    private lateinit var bottomNavigation: BottomNavigationView
+    private lateinit var imgNotification: ImageView
+    private lateinit var imgSearch: ImageView
+    private lateinit var meeting: LinearLayout
+    private lateinit var addlead: LinearLayout
+    private lateinit var logservice: LinearLayout
+    private lateinit var newnote: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_dashboard2)
+
+
+        initViews()
+        clickListeners()
+
+        imgNotification.setOnClickListener {
+            startActivity(Intent(this, NotificationActivity::class.java))
+            true
+
+        }
+        imgSearch.setOnClickListener {
+            startActivity(Intent(this, SerachActivity::class.java))
+            true
+
+        }
+
+//        viewModel = ViewModelProvider(this)[DashboardViewModel::class.java]
+//
+//
+//        viewModel.getDashboard().observe(this) { response ->
+//
+//                // Update UI here
+//                // txtLeads.text = response.totalLeads.toString()
+//                // txtTasks.text = response.totalTasks.toString()
+//            }
+    }
+    private fun initViews() {
+        bottomNavigation = findViewById(R.id.bottomNav)
+        imgNotification = findViewById(R.id.imgNotification)
+        addlead = findViewById(R.id.addLead)
+        meeting = findViewById(R.id.imgMeeting)
+        logservice = findViewById(R.id.logservice)
+        newnote = findViewById(R.id.note)
+        imgSearch = findViewById(R.id.imgSearch)
+
+        requireNotNull(bottomNavigation) {
+            "bottomNavigation not found in activity_dashboard2.xml"
+        }
+
+        requireNotNull(imgNotification) {
+            "imgNotification not found in activity_dashboard2.xml"
+        }
+    }
+    private fun clickListeners() {
+        meeting.setOnClickListener {
+            startActivity(Intent(this, MeattingDetailsActivity::class.java))
+        }
+        addlead.setOnClickListener {
+            startActivity(Intent(this, CreatLeadActivity::class.java))
+        }
+        logservice.setOnClickListener {
+            startActivity(Intent(this, MyportFolioActivity::class.java))
+        }
+        bottomNavigation.setOnItemSelectedListener {
+
+            when (it.itemId) {
+
+                R.id.nav_home -> {
+                    true
+                }
+
+                R.id.nav_customer -> {
+                    startActivity(Intent(this, Customer360Activity2::class.java))
+                    true
+                }
+
+                R.id.nav_lead -> {
+                    startActivity(Intent(this, LeadListActivity::class.java))
+                    true
+                }
+
+                R.id.nav_service -> {
+                    startActivity(Intent(this, ServiceQulaityActivity::class.java))
+                    true
+                }
+
+                R.id.nav_more -> {
+                    startActivity(Intent(this, MoreMenuActivity::class.java))
+                    true
+                }
+
+                else -> false
+            }
+        }
+    }
+    override fun onResume() {
+        super.onResume()
+        bottomNavigation.selectedItemId = R.id.nav_home
+    }
+}
