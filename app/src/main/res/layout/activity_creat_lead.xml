@@ -60,9 +60,10 @@
             android:hint="Lead Name">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ABC Manufacturing Pvt. Ltd."/>
+                android:text="Test Lead name"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Lead Type -->
@@ -71,12 +72,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
-            android:hint="Lead Type">
+            android:hint="StatusCode">
 
             <AutoCompleteTextView
+                android:id="@+id/status_code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Corporate"/>
+                android:text="UNQUALIFIED"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Source -->
@@ -85,12 +87,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:hint="Source">
+            android:hint="OwnerId">
 
             <AutoCompleteTextView
+                android:id="@+id/ownerid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Referral"/>
+                android:text="300000044737282"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Referred By -->
@@ -99,12 +102,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
-            android:hint="Referred By">
+            android:hint="BusinessUnitId">
 
             <AutoCompleteTextView
+                android:id="@+id/busnesid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mr. Rajiv Sharma"/>
+                android:text="300000034313537"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Interested Product -->
@@ -113,12 +117,28 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:hint="Interested Product">
+            android:hint="CustomerID_c">
 
             <AutoCompleteTextView
+                android:id="@+id/customerid_c"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Term Loan"/>
+                android:text="12345"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:hint="CustomerID">
+
+            <AutoCompleteTextView
+                android:id="@+id/customerid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="300000055885381"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Lead Priority -->
@@ -127,13 +147,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
-            android:hint="Lead Priority">
+            android:hint="ChannelType">
 
             <AutoCompleteTextView
+                android:id="@+id/Channel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="High"/>
+                android:text="WEB"/>
         </com.google.android.material.textfield.TextInputLayout>
+  <!-- Lead Priority -->
 
         <!-- Location -->
         <com.google.android.material.card.MaterialCardView
@@ -185,6 +207,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/create1"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_margin="16dp"

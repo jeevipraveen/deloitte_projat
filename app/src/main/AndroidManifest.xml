@@ -20,6 +20,10 @@
         <activity
             android:name=".Screns2.LeadListActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".Screns2.OpportunitiesListActivity"
+            android:exported="false" />
         <activity
             android:name=".Screns2.SerachActivity"
             android:exported="false" />

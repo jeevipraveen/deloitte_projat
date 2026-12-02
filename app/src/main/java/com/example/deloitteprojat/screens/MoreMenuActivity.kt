@@ -9,6 +9,7 @@ import com.example.deloitteprojat.R
 import android.content.Intent
 import android.widget.LinearLayout
 import android.widget.Toast
+import com.example.deloitteprojat.Screns2.OpportunitiesListActivity
 import com.example.deloitteprojat.Screns2.ServiceRequestActivity2
 import com.example.deloitteprojat.adapters.MoreMenuAdapter
 import com.example.deloitteprojat.modules.MenuModel
@@ -68,8 +69,12 @@ class MoreMenuActivity : AppCompatActivity() {
                 }
 
                 "Opportunities" -> {
-                    startActivity(Intent(this, OppornityDetailsActivity::class.java))
+                    startActivity(Intent(this, OpportunitiesListActivity::class.java))
                 }
+
+//                "Opportunities" -> {
+//                    startActivity(Intent(this, OppornityDetailsActivity::class.java))
+//                }
 
                 "Service\nRequest" -> {
                     startActivity(Intent(this, ServiceRequestActivity2::class.java))
