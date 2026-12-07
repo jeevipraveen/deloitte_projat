@@ -14,6 +14,7 @@ import com.example.deloitteprojat.localData.SharedPrifrence
 import com.example.deloitteprojat.request.CreateOpportunityRequest
 import com.example.deloitteprojat.responce.OpportunityResponse
 import com.example.deloitteprojat.retrofit.RetrofitClient
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,12 +26,21 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
     private lateinit var create: Button
     private lateinit var sharedPrifrence: SharedPrifrence
 
+//    private lateinit var etOpportunityName: TextInputEditText
+//    private lateinit var etAccountName: TextInputEditText
+//    private lateinit var etRevenue: TextInputEditText
+//    private lateinit var etSalesStage: AutoCompleteTextView
+//    private lateinit var etCloseDate: TextInputEditText
+//    private lateinit var etProbability: TextInputEditText
+//    private lateinit var etDescription: TextInputEditText
+
     private lateinit var etOpportunityName: TextInputEditText
-    private lateinit var etAccountName: TextInputEditText
+    private lateinit var etAccountName: MaterialAutoCompleteTextView
     private lateinit var etRevenue: TextInputEditText
-    private lateinit var etSalesStage: AutoCompleteTextView
-    private lateinit var etCloseDate: TextInputEditText
-    private lateinit var etProbability: TextInputEditText
+    private lateinit var etSalesStage: MaterialAutoCompleteTextView
+    private lateinit var etCloseDate: MaterialAutoCompleteTextView
+    private lateinit var etProbability: MaterialAutoCompleteTextView
+    private lateinit var etEffectiveDate: TextInputEditText
     private lateinit var etDescription: TextInputEditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +66,9 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
 
         val ownerPartyId = sharedPrifrence.getOwnerPartyId()
         val ownerName = sharedPrifrence.getOwnerName()
+
+        val BUId = sharedPrifrence.getBUId()
+        val BUName = sharedPrifrence.getBUName()
         etAccountName.setText(ownerName)
 
         create.setOnClickListener {
@@ -93,7 +106,7 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
                 TargetPartyId = "300000055885381",
                 CurrencyCode = "INR",
                 BranchID_c = "CHENNAI",
-                PrimaryOrganizationId = "300000034313537",
+                PrimaryOrganizationId = BUId,
                 SalesMethodId = "300000094094927",
                 SalesStageId = "300000094094928",
                 EffectiveDate = closeDate

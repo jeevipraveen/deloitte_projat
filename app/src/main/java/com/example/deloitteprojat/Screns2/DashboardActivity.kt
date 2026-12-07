@@ -6,22 +6,16 @@ import android.util.Base64
 import android.util.Log
 import android.widget.ImageView
 import android.widget.LinearLayout
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModelProvider
 import com.example.deloitteprojat.R
 import com.example.deloitteprojat.localData.SharedPrifrence
 import com.example.deloitteprojat.request.DashboardApiCall
 import com.example.deloitteprojat.responce.BusinessUnitResponce
 import com.example.deloitteprojat.retrofit.RetrofitClient
-import com.example.deloitteprojat.screens.ActivityTaskActivity
 import com.example.deloitteprojat.screens.CreatLeadActivity
 import com.example.deloitteprojat.screens.MoreMenuActivity
 import com.example.deloitteprojat.screens.NotificationActivity
 import com.example.deloitteprojat.screens.ServiceQulaityActivity
-import com.example.deloitteprojat.screens.customer360Activity
 import com.example.deloitteprojat.viewModel.DashboardViewModel
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import retrofit2.Call
@@ -94,14 +88,76 @@ class DashboardActivity : AppCompatActivity() {
             "imgNotification not found in activity_dashboard2.xml"
         }
     }
-    fun apicallsDashboard(credentials: String){
-        val authHeader = "Basic " +
-                Base64.encodeToString(
-                    credentials.toByteArray(),
-                    Base64.NO_WRAP
-                )
+//    fun apicallsDashboard(credentials: String){
+//        val authHeader = "Basic " +
+//                Base64.encodeToString(
+//                    credentials.toByteArray(),
+//                    Base64.NO_WRAP
+//                )
+//        DashboardApiCall(this).loadMasterData(authHeader)
+//
+//
+//        RetrofitClient.apiService.getbusnesId(authHeader)
+//            .enqueue(object : Callback<BusinessUnitResponce> {
+//
+//                override fun onResponse(
+//                    call: Call<BusinessUnitResponce>,
+//                    response: Response<BusinessUnitResponce>
+//                ) {
+//                    if (response.isSuccessful) {
+//
+//                        val businessUnit = response.body()?.items
+//                            ?.firstOrNull { it.DefaultBUFlag == 1L }
+//
+//                        businessUnit?.let {
+//
+//                            // Save Business Unit
+//                            sharedPrifrence.saveBusinessUnit(it.BUId, it.BUName)
+//
+//                            // Read saved values
+//                            val buId = sharedPrifrence.getBUId()
+//                            val buName = sharedPrifrence.getBUName()
+//
+//                            Log.d("BU_DATA", "BUId: $buId")
+//                            Log.d("BU_DATA", "BUName: $buName")
+//                        } ?: run {
+//                            Log.e("BUSINESS_UNIT", "Default Business Unit not found")
+//                        }
+//
+//                    } else {
+//                        Log.e(
+//                            "BUSINESS_UNIT",
+//                            "API Error: ${response.code()} ${response.message()}"
+//                        )
+//                    }
+//                }
+//
+//                override fun onFailure(
+//                    call: Call<BusinessUnitResponce>,
+//                    t: Throwable
+//                ) {
+//                    Log.e(
+//                        "BUSINESS_UNIT",
+//                        "API Failure: ${t.message}",
+//                        t
+//                    )
+//                }
+//            })
+//    }
+
+
+
+    fun apicallsDashboard(credentials: String) {
+
+        val authHeader = "Basic " + Base64.encodeToString(
+            credentials.toByteArray(Charsets.UTF_8),
+            Base64.NO_WRAP
+        )
+
+        // Load master data
         DashboardApiCall(this).loadMasterData(authHeader)
 
+        // Get Business Unit API
 
         RetrofitClient.apiService.getbusnesId(authHeader)
             .enqueue(object : Callback<BusinessUnitResponce> {
@@ -110,31 +166,38 @@ class DashboardActivity : AppCompatActivity() {
                     call: Call<BusinessUnitResponce>,
                     response: Response<BusinessUnitResponce>
                 ) {
-                    if (response.isSuccessful) {
 
-                        val businessUnit = response.body()?.items
-                            ?.firstOrNull { it.DefaultBUFlag == 1L }
+                    if (!response.isSuccessful) {
+                        Log.e("BU_API", "API Error: ${response.code()}")
+                        return
+                    }
 
-                        businessUnit?.let {
+                    val items = response.body()?.items
 
-                            // Save Business Unit
-                            sharedPrifrence.saveBusinessUnit(it.BUId, it.BUName)
+                    if (items.isNullOrEmpty()) {
+                        Log.e("BU_API", "Business Unit list empty")
+                        return
+                    }
 
-                            // Read saved values
-                            val buId = sharedPrifrence.getBUId()
-                            val buName = sharedPrifrence.getBUName()
+                    // Find default BU (Boolean true)
+                    val businessUnit = items.firstOrNull {
+                        it.DefaultBUFlag
+                    }
 
-                            Log.d("BU_DATA", "BUId: $buId")
-                            Log.d("BU_DATA", "BUName: $buName")
-                        } ?: run {
-                            Log.e("BUSINESS_UNIT", "Default Business Unit not found")
-                        }
+                    if (businessUnit != null) {
+
+                        // Save BU details
+                        sharedPrifrence.saveBusinessUnit(
+                            businessUnit.BUId,
+                            businessUnit.BUName
+                        )
+
+                        // Verify saved data
+                        Log.d("BU_DATA", "BUId: ${sharedPrifrence.getBUId()}")
+                        Log.d("BU_DATA", "BUName: ${sharedPrifrence.getBUName()}")
 
                     } else {
-                        Log.e(
-                            "BUSINESS_UNIT",
-                            "API Error: ${response.code()} ${response.message()}"
-                        )
+                        Log.e("BU_API", "Default Business Unit not found")
                     }
                 }
 
@@ -142,13 +205,10 @@ class DashboardActivity : AppCompatActivity() {
                     call: Call<BusinessUnitResponce>,
                     t: Throwable
                 ) {
-                    Log.e(
-                        "BUSINESS_UNIT",
-                        "API Failure: ${t.message}",
-                        t
-                    )
+                    Log.e("BU_API", "API Failure: ${t.message}", t)
                 }
             })
+
     }
 
     private fun clickListeners() {

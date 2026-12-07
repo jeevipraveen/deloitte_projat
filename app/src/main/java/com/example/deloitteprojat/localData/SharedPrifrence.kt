@@ -35,9 +35,9 @@ class SharedPrifrence(context: Context) {
             .putString(KEY_OWNER_NAME, ownerName)
             .apply()
     }
-    fun saveBusinessUnit(buId: String, buName: String) {
+    fun saveBusinessUnit(buId: Long, buName: String) {
         sharedPreferences.edit()
-            .putString(KEY_BU_ID, buId)
+            .putString(KEY_BU_ID, buId.toString())
             .putString(KEY_BU_NAME, buName)
             .apply()
     }

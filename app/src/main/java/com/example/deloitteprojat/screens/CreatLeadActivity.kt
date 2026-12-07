@@ -74,6 +74,11 @@ class CreatLeadActivity : AppCompatActivity() {
         val ownerName = sharedPrifrence.getOwnerName()
         val BUId = sharedPrifrence.getBUId()
         val BUName = sharedPrifrence.getBUName()
+
+
+        Log.d("BU_CHECK", "BUId: $BUId")
+        Log.d("BU_CHECK", "BUName: $BUName")
+
         etBusinessUnitId.setText(BUName)
 
         etOwnerId.setText(ownerName)
@@ -95,7 +100,7 @@ class CreatLeadActivity : AppCompatActivity() {
 
 
             val credentials = "$userName:$password"
-
+//9345491975
             val request = LeadRequest(
                 LeadCreatedFor_c = "Account",
                 StatusCode = etStatusCode.text.toString(),
