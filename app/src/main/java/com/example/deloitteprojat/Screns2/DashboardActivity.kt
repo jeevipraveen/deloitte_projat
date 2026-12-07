@@ -2,6 +2,7 @@ package com.example.deloitteprojat.Screns2
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Base64
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +11,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.example.deloitteprojat.R
+import com.example.deloitteprojat.localData.SharedPrifrence
+import com.example.deloitteprojat.request.DashboardApiCall
 import com.example.deloitteprojat.screens.ActivityTaskActivity
 import com.example.deloitteprojat.screens.CreatLeadActivity
 import com.example.deloitteprojat.screens.MoreMenuActivity
@@ -28,6 +31,7 @@ class DashboardActivity : AppCompatActivity() {
     private lateinit var addlead: LinearLayout
     private lateinit var logservice: LinearLayout
     private lateinit var newnote: LinearLayout
+    private lateinit var sharedPrifrence: SharedPrifrence
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +40,15 @@ class DashboardActivity : AppCompatActivity() {
 
         initViews()
         clickListeners()
+
+        sharedPrifrence = SharedPrifrence(this)
+
+        val userName = sharedPrifrence.getUsername()
+        val password = sharedPrifrence.getPassword()
+
+        val credentials = "$userName:$password"
+
+        apicallsDashboard(credentials)
 
         imgNotification.setOnClickListener {
             startActivity(Intent(this, NotificationActivity::class.java))
@@ -52,10 +65,10 @@ class DashboardActivity : AppCompatActivity() {
 //
 //
 //        viewModel.getDashboard().observe(this) { response ->
-//
-//                // Update UI here
-//                // txtLeads.text = response.totalLeads.toString()
-//                // txtTasks.text = response.totalTasks.toString()
+
+                // Update UI here
+                // txtLeads.text = response.totalLeads.toString()
+                // txtTasks.text = response.totalTasks.toString()
 //            }
     }
     private fun initViews() {
@@ -74,6 +87,14 @@ class DashboardActivity : AppCompatActivity() {
         requireNotNull(imgNotification) {
             "imgNotification not found in activity_dashboard2.xml"
         }
+    }
+    fun apicallsDashboard(credentials: String){
+        val authHeader = "Basic " +
+                Base64.encodeToString(
+                    credentials.toByteArray(),
+                    Base64.NO_WRAP
+                )
+        DashboardApiCall(this).loadMasterData(authHeader)
     }
     private fun clickListeners() {
         meeting.setOnClickListener {

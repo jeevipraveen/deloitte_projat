@@ -65,25 +65,25 @@ class MainActivity : AppCompatActivity() {
 
                         if (response.isSuccessful) {
 
-                            val sharedPrifrence = SharedPrifrence(this@MainActivity)
+                            val sharedPreference = SharedPrifrence(this@MainActivity)
 
-                            sharedPrifrence.saveUserData(
+                            val ownerData = response.body()?.items?.firstOrNull()
+
+                            sharedPreference.saveUserData(
                                 userName,
                                 password,
                                 authHeader
                             )
 
-                            Toast.makeText(
-                                this@MainActivity,
-                                "Login Success",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            ownerData?.let {
+                                sharedPreference.saveOwnerData(
+                                    it.OwnerPartyId ?: "",
+                                    it.OwnerName ?: ""
+                                )
+                            }
 
                             startActivity(
-                                Intent(
-                                    this@MainActivity,
-                                    DashboardActivity::class.java
-                                )
+                                Intent(this@MainActivity, DashboardActivity::class.java)
                             )
 
                             finish()

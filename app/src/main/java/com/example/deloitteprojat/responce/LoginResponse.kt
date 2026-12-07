@@ -1,6 +1,6 @@
 package com.example.deloitteprojat.responce
 
-data class LoginResponse(
+data class  LoginResponse(
     val items: List<AccountItem>
 )
 
@@ -9,5 +9,7 @@ data class AccountItem(
     val PartyNumber: String,
     val OrganizationName: String,
     val OwnerName: String?,
+    val OwnerId: String?,
+    val OwnerPartyId: String?,
     val OwnerEmailAddress: String?
 )

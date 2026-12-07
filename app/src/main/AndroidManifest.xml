@@ -15,12 +15,20 @@
         android:theme="@style/Theme.Deloitteprojat"
         tools:targetApi="31">
         <activity
+            android:name=".Screns2.UpdateLeadActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.UpdateOpportunitesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Screns2.CreateOpportunitiesActivity"
+            android:exported="false" />
+        <activity
             android:name=".Screns2.LeadDetailsActivity"
             android:exported="false" />
         <activity
             android:name=".Screns2.LeadListActivity"
             android:exported="false" />
-
         <activity
             android:name=".Screns2.OpportunitiesListActivity"
             android:exported="false" />
