@@ -72,6 +72,9 @@ class CreatLeadActivity : AppCompatActivity() {
 
         val ownerPartyId = sharedPrifrence.getOwnerPartyId()
         val ownerName = sharedPrifrence.getOwnerName()
+        val BUId = sharedPrifrence.getBUId()
+        val BUName = sharedPrifrence.getBUName()
+        etBusinessUnitId.setText(BUName)
 
         etOwnerId.setText(ownerName)
         ivBack.setOnClickListener {
@@ -97,7 +100,7 @@ class CreatLeadActivity : AppCompatActivity() {
                 LeadCreatedFor_c = "Account",
                 StatusCode = etStatusCode.text.toString(),
                 OwnerId = ownerPartyId,
-                BusinessUnitId = etBusinessUnitId.text.toString(),
+                BusinessUnitId = BUId,
                 CustomerID_c ="",
                 ChannelType = etChannel.text.toString(),//LookupCode
                 Name = etName.text.toString(),
@@ -315,118 +318,6 @@ class CreatLeadActivity : AppCompatActivity() {
 
         dialog.show()
     }
-
-//    private fun showCustomerDialog() {
-//
-//        CoroutineScope(Dispatchers.IO).launch {
-//
-//            val accounts = deloitte_db.appDao().getAccounts()
-//
-//            withContext(Dispatchers.Main) {
-//
-//                val customerNames = accounts.map {
-//                    it.partyUniqueName ?: ""
-//                }.toTypedArray()
-//
-//                AlertDialog.Builder(this@CreatLeadActivity)
-//                    .setTitle("Select Customer")
-//                    .setItems(customerNames) { _, position ->
-//
-//                        val selectedCustomer = accounts[position]
-//
-//                        selectedPartyId  = selectedCustomer.partyId
-//
-//                        etCustomerId.setText(
-//                            selectedCustomer.partyUniqueName,
-//                            false
-//                        )
-//
-//
-//                    }
-//                    .show()
-//            }
-//        }
-//    }
-
-
-//    @SuppressLint("MissingInflatedId")
-//    private fun showCustomerDialog() {
-//        CoroutineScope(Dispatchers.IO).launch {
-//
-//            val accounts = deloitte_db.appDao().getAccounts()
-//
-//            withContext(Dispatchers.Main) {
-//
-//                val customerNames = accounts.map {
-//                    it.partyUniqueName ?: ""
-//                }
-//
-//                val dialogView = layoutInflater.inflate(
-//                    R.layout.dialog_search_customer,
-//                    null
-//                )
-//
-//                val etSearch = dialogView.findViewById<EditText>(R.id.etSearch)
-//                val listView = dialogView.findViewById<ListView>(R.id.listViewCustomers)
-//
-//                val adapter = ArrayAdapter(
-//                    this@CreatLeadActivity,
-//                    android.R.layout.simple_list_item_1,
-//                    ArrayList(customerNames)
-//                )
-//
-//                listView.adapter = adapter
-//
-//                val dialog = AlertDialog.Builder(this@CreatLeadActivity)
-//                    .setTitle("Select Customer")
-//                    .setView(dialogView)
-//                    .create()
-//
-//                etSearch.addTextChangedListener(object : TextWatcher {
-//                    override fun beforeTextChanged(
-//                        s: CharSequence?,
-//                        start: Int,
-//                        count: Int,
-//                        after: Int
-//                    ) {}
-//
-//                    override fun onTextChanged(
-//                        s: CharSequence?,
-//                        start: Int,
-//                        before: Int,
-//                        count: Int
-//                    ) {
-//                        adapter.filter.filter(s)
-//                    }
-//
-//                    override fun afterTextChanged(s: Editable?) {}
-//                })
-//
-//                listView.setOnItemClickListener { _, _, position, _ ->
-//
-//                    val selectedName = adapter.getItem(position)
-//
-//                    val selectedCustomer = accounts.firstOrNull {
-//                        it.partyUniqueName == selectedName
-//                    }
-//
-//                    selectedCustomer?.let {
-//                        selectedPartyId = it.partyId
-//
-//                        etCustomerId.setText(
-//                            it.partyUniqueName,
-//                            false
-//                        )
-//                    }
-//
-//                    dialog.dismiss()
-//                }
-//
-//                dialog.show()
-//            }
-//        }
-//    }
-
 
 
     fun showChanlType() {

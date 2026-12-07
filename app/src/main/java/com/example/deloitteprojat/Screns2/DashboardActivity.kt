@@ -3,6 +3,7 @@ package com.example.deloitteprojat.Screns2
 import android.content.Intent
 import android.os.Bundle
 import android.util.Base64
+import android.util.Log
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
@@ -13,6 +14,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.deloitteprojat.R
 import com.example.deloitteprojat.localData.SharedPrifrence
 import com.example.deloitteprojat.request.DashboardApiCall
+import com.example.deloitteprojat.responce.BusinessUnitResponce
+import com.example.deloitteprojat.retrofit.RetrofitClient
 import com.example.deloitteprojat.screens.ActivityTaskActivity
 import com.example.deloitteprojat.screens.CreatLeadActivity
 import com.example.deloitteprojat.screens.MoreMenuActivity
@@ -21,6 +24,9 @@ import com.example.deloitteprojat.screens.ServiceQulaityActivity
 import com.example.deloitteprojat.screens.customer360Activity
 import com.example.deloitteprojat.viewModel.DashboardViewModel
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class DashboardActivity : AppCompatActivity() {
     private lateinit var viewModel: DashboardViewModel
@@ -95,7 +101,56 @@ class DashboardActivity : AppCompatActivity() {
                     Base64.NO_WRAP
                 )
         DashboardApiCall(this).loadMasterData(authHeader)
+
+
+        RetrofitClient.apiService.getbusnesId(authHeader)
+            .enqueue(object : Callback<BusinessUnitResponce> {
+
+                override fun onResponse(
+                    call: Call<BusinessUnitResponce>,
+                    response: Response<BusinessUnitResponce>
+                ) {
+                    if (response.isSuccessful) {
+
+                        val businessUnit = response.body()?.items
+                            ?.firstOrNull { it.DefaultBUFlag == 1L }
+
+                        businessUnit?.let {
+
+                            // Save Business Unit
+                            sharedPrifrence.saveBusinessUnit(it.BUId, it.BUName)
+
+                            // Read saved values
+                            val buId = sharedPrifrence.getBUId()
+                            val buName = sharedPrifrence.getBUName()
+
+                            Log.d("BU_DATA", "BUId: $buId")
+                            Log.d("BU_DATA", "BUName: $buName")
+                        } ?: run {
+                            Log.e("BUSINESS_UNIT", "Default Business Unit not found")
+                        }
+
+                    } else {
+                        Log.e(
+                            "BUSINESS_UNIT",
+                            "API Error: ${response.code()} ${response.message()}"
+                        )
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<BusinessUnitResponce>,
+                    t: Throwable
+                ) {
+                    Log.e(
+                        "BUSINESS_UNIT",
+                        "API Failure: ${t.message}",
+                        t
+                    )
+                }
+            })
     }
+
     private fun clickListeners() {
         meeting.setOnClickListener {
             startActivity(Intent(this, MeattingDetailsActivity::class.java))

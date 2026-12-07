@@ -6,6 +6,7 @@ import com.example.deloitteprojat.request.CreateOpportunityRequest
 import com.example.deloitteprojat.request.LeadRequest
 import com.example.deloitteprojat.request.LoginRequest
 import com.example.deloitteprojat.responce.AccountsResponse
+import com.example.deloitteprojat.responce.BusinessUnitResponce
 import com.example.deloitteprojat.responce.ContactsResponse
 import com.example.deloitteprojat.responce.CreateLeadResponse
 import com.example.deloitteprojat.responce.DashboardResponse
@@ -92,6 +93,13 @@ interface ApiService {
         @Query("fields") fields: String = "ContactUniqueName,PartyId,PartyNumber",
         @Query("onlyData") onlyData: Boolean = true
     ): Call<ContactsResponse>
+
+
+    @GET("crmRestApi/resources/11.13.18.05/crmBusinessUnits")
+    fun getbusnesId(
+        @Header("Authorization") authorization: String
+    ): Call<BusinessUnitResponce>
+
 
     @GET("dashboard")
     fun getDashboard(): Call<DashboardResponse>

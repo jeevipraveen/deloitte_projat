@@ -13,6 +13,9 @@ class SharedPrifrence(context: Context) {
         private const val KEY_TOKEN = "token"
         private const val KEY_OWNER_PARTY_ID = "ownerPartyId"
         private const val KEY_OWNER_NAME = "ownerName"
+
+        private const val KEY_BU_ID = "buId"
+        private const val KEY_BU_NAME = "buName"
 //        private const val KEY_TOKEN = "token"
     }
 
@@ -32,6 +35,19 @@ class SharedPrifrence(context: Context) {
             .putString(KEY_OWNER_NAME, ownerName)
             .apply()
     }
+    fun saveBusinessUnit(buId: String, buName: String) {
+        sharedPreferences.edit()
+            .putString(KEY_BU_ID, buId)
+            .putString(KEY_BU_NAME, buName)
+            .apply()
+    }
+
+    fun getBUId(): String =
+        sharedPreferences.getString(KEY_BU_ID, "") ?: ""
+
+    fun getBUName(): String =
+        sharedPreferences.getString(KEY_BU_NAME, "") ?: ""
+
 
     fun getOwnerPartyId(): String {
         return sharedPreferences.getString(KEY_OWNER_PARTY_ID, "") ?: ""
