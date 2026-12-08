@@ -69,7 +69,8 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
 
         val BUId = sharedPrifrence.getBUId()
         val BUName = sharedPrifrence.getBUName()
-        etAccountName.setText(ownerName)
+        etSalesStage.setText(BUName)
+//        etAccountName.setText(ownerName)
 
         create.setOnClickListener {
 
