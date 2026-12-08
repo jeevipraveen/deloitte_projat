@@ -63,6 +63,11 @@ class LeadAdapter(
         holder.txtProduct.text = "Date: ${lead.CreationDate}"
         holder.txtPriority.text = "Priority: ${lead.priority}"
         holder.txtLocation.text = "Location: ${lead.location}"
+
+
+//        holder.itemView.setOnClickListener {
+//            onLeadClick(lead)
+//        }
     }
 
     override fun getItemCount(): Int {
@@ -70,10 +75,3 @@ class LeadAdapter(
     }
 }
 
-//item.leadName ?: "",
-//item.leadNumber ?: "",
-//item.StatusCode ?: "",
-//item.leadSource ?: "",
-//item.CreationDate ?: "",
-//item.priority ?: "",
-//item.city ?:

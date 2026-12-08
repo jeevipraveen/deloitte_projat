@@ -7,6 +7,5 @@ data class CreateOpportunityRequest(
     val BranchID_c: String,
     val PrimaryOrganizationId: String,
     val SalesMethodId: String,
-    val SalesStageId: String,
     val EffectiveDate: String
 )

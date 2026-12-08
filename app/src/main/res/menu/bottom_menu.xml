@@ -18,8 +18,8 @@
 
     <item
         android:id="@+id/nav_service"
-        android:icon="@drawable/ic_notification1"
-        android:title="Service" />
+        android:icon="@drawable/ic_opportunity"
+        android:title="Opportunities" />
 
     <item
         android:id="@+id/nav_more"

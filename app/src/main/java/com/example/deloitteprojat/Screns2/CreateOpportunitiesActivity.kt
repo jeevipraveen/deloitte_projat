@@ -14,14 +14,19 @@ import com.example.deloitteprojat.localData.SharedPrifrence
 import com.example.deloitteprojat.request.CreateOpportunityRequest
 import com.example.deloitteprojat.responce.OpportunityResponse
 import com.example.deloitteprojat.retrofit.RetrofitClient
+import com.example.deloitteprojat.room.AppDatabase
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 class CreateOpportunitiesActivity : AppCompatActivity() {
-
+    private var selectedPartyId: Long = 0
     private lateinit var ivBack: ImageView
     private lateinit var create: Button
     private lateinit var sharedPrifrence: SharedPrifrence
@@ -43,11 +48,14 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
     private lateinit var etEffectiveDate: TextInputEditText
     private lateinit var etDescription: TextInputEditText
 
+    private lateinit var deloitte_db: AppDatabase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_opportunities)
 
         sharedPrifrence = SharedPrifrence(this)
+        deloitte_db = AppDatabase.getInstance(this)
 
         ivBack = findViewById(R.id.ivBack)
         create = findViewById(R.id.btnCreateOpportunity)
@@ -70,7 +78,10 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
         val BUId = sharedPrifrence.getBUId()
         val BUName = sharedPrifrence.getBUName()
         etSalesStage.setText(BUName)
-//        etAccountName.setText(ownerName)
+
+        etAccountName.inputType = 0
+        etAccountName.isFocusable = false
+        etAccountName.setOnClickListener {  showAccount() }
 
         create.setOnClickListener {
 
@@ -104,12 +115,11 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
 
             val request = CreateOpportunityRequest(
                 Name = opportunityName,
-                TargetPartyId = "300000055885381",
+                TargetPartyId = selectedPartyId.toString(),
                 CurrencyCode = "INR",
                 BranchID_c = "CHENNAI",
                 PrimaryOrganizationId = BUId,
                 SalesMethodId = "300000094094927",
-                SalesStageId = "300000094094928",
                 EffectiveDate = closeDate
             )
 
@@ -244,4 +254,50 @@ class CreateOpportunitiesActivity : AppCompatActivity() {
 
         dialog.show()
     }
+
+
+    private fun showAccount() {
+
+        CoroutineScope(Dispatchers.IO).launch {
+
+            val accounts = deloitte_db.appDao().getAccounts()
+
+            val accountMap = LinkedHashMap<String, Long>()
+
+            accounts.forEach { account ->
+
+                val name = account.partyUniqueName ?: ""
+
+                if (name.isNotEmpty()) {
+                    accountMap[name] = account.partyId
+                }
+            }
+
+            withContext(Dispatchers.Main) {
+
+                val items = accountMap.keys.toTypedArray()
+
+                AlertDialog.Builder(this@CreateOpportunitiesActivity)
+                    .setTitle("Select Account")
+                    .setItems(items) { dialog, which ->
+
+                        val selectedName = items[which]
+
+                        selectedPartyId = accountMap[selectedName] ?: 0L
+
+                        etAccountName.setText(selectedName, false)
+
+                        Log.d(
+                            "SELECTED_ACCOUNT",
+                            "Name: $selectedName, PartyId: $selectedPartyId"
+                        )
+
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+            }
+        }
+    }
+
 }

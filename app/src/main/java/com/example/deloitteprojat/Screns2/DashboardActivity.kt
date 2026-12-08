@@ -11,6 +11,7 @@ import com.example.deloitteprojat.R
 import com.example.deloitteprojat.localData.SharedPrifrence
 import com.example.deloitteprojat.request.DashboardApiCall
 import com.example.deloitteprojat.responce.BusinessUnitResponce
+import com.example.deloitteprojat.responce.LoginAccountsResponse
 import com.example.deloitteprojat.retrofit.RetrofitClient
 import com.example.deloitteprojat.screens.CreatLeadActivity
 import com.example.deloitteprojat.screens.MoreMenuActivity
@@ -61,15 +62,6 @@ class DashboardActivity : AppCompatActivity() {
 
         }
 
-//        viewModel = ViewModelProvider(this)[DashboardViewModel::class.java]
-//
-//
-//        viewModel.getDashboard().observe(this) { response ->
-
-                // Update UI here
-                // txtLeads.text = response.totalLeads.toString()
-                // txtTasks.text = response.totalTasks.toString()
-//            }
     }
     private fun initViews() {
         bottomNavigation = findViewById(R.id.bottomNav)
@@ -88,64 +80,7 @@ class DashboardActivity : AppCompatActivity() {
             "imgNotification not found in activity_dashboard2.xml"
         }
     }
-//    fun apicallsDashboard(credentials: String){
-//        val authHeader = "Basic " +
-//                Base64.encodeToString(
-//                    credentials.toByteArray(),
-//                    Base64.NO_WRAP
-//                )
-//        DashboardApiCall(this).loadMasterData(authHeader)
 //
-//
-//        RetrofitClient.apiService.getbusnesId(authHeader)
-//            .enqueue(object : Callback<BusinessUnitResponce> {
-//
-//                override fun onResponse(
-//                    call: Call<BusinessUnitResponce>,
-//                    response: Response<BusinessUnitResponce>
-//                ) {
-//                    if (response.isSuccessful) {
-//
-//                        val businessUnit = response.body()?.items
-//                            ?.firstOrNull { it.DefaultBUFlag == 1L }
-//
-//                        businessUnit?.let {
-//
-//                            // Save Business Unit
-//                            sharedPrifrence.saveBusinessUnit(it.BUId, it.BUName)
-//
-//                            // Read saved values
-//                            val buId = sharedPrifrence.getBUId()
-//                            val buName = sharedPrifrence.getBUName()
-//
-//                            Log.d("BU_DATA", "BUId: $buId")
-//                            Log.d("BU_DATA", "BUName: $buName")
-//                        } ?: run {
-//                            Log.e("BUSINESS_UNIT", "Default Business Unit not found")
-//                        }
-//
-//                    } else {
-//                        Log.e(
-//                            "BUSINESS_UNIT",
-//                            "API Error: ${response.code()} ${response.message()}"
-//                        )
-//                    }
-//                }
-//
-//                override fun onFailure(
-//                    call: Call<BusinessUnitResponce>,
-//                    t: Throwable
-//                ) {
-//                    Log.e(
-//                        "BUSINESS_UNIT",
-//                        "API Failure: ${t.message}",
-//                        t
-//                    )
-//                }
-//            })
-//    }
-
-
 
     fun apicallsDashboard(credentials: String) {
 
@@ -154,8 +89,11 @@ class DashboardActivity : AppCompatActivity() {
             Base64.NO_WRAP
         )
 
+        val ownerName = sharedPrifrence.getUsername()
+        getLoginUserAccount(authHeader, ownerName)
         // Load master data
         DashboardApiCall(this).loadMasterData(authHeader)
+
 
         // Get Business Unit API
 
@@ -211,6 +149,51 @@ class DashboardActivity : AppCompatActivity() {
 
     }
 
+    private fun getLoginUserAccount(authHeader: String, ownerName: String) {
+
+        val query = "OwnerName=Priya Kapoor"
+
+        RetrofitClient.apiService.getLoginUserDetail(
+            authHeader,
+            query
+        ).enqueue(object : Callback<LoginAccountsResponse> {
+
+            override fun onResponse(
+                call: Call<LoginAccountsResponse>,
+                response: Response<LoginAccountsResponse>
+            ) {
+
+                if (response.isSuccessful) {
+
+                    val account = response.body()?.items?.firstOrNull()
+
+                    if (account != null) {
+
+                        Log.d("LOGIN_USER_ACCOUNT", "Name: ${account.PartyUniqueName}")
+                        Log.d("LOGIN_USER_ACCOUNT", "PartyId: ${account.PartyId}")
+                        Log.d("LOGIN_USER_ACCOUNT", "PartyNumber: ${account.OwnerName}")
+
+                        // Save to SharedPreference
+                        sharedPrifrence.saveLoginUserAccount(
+                            account.PartyId ?: 0L,
+                            account.OwnerName ?: ""
+                        )
+                    }
+
+                } else {
+                    Log.e("LOGIN_USER_ACCOUNT", "Error : ${response.code()}")
+                }
+            }
+
+            override fun onFailure(
+                call: Call<LoginAccountsResponse>,
+                t: Throwable
+            ) {
+                Log.e("LOGIN_USER_ACCOUNT", t.message ?: "Unknown Error")
+            }
+        })
+    }
+
     private fun clickListeners() {
         meeting.setOnClickListener {
             startActivity(Intent(this, MeattingDetailsActivity::class.java))
@@ -240,7 +223,8 @@ class DashboardActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_service -> {
-                    startActivity(Intent(this, ServiceQulaityActivity::class.java))
+//                    startActivity(Intent(this, ServiceQulaityActivity::class.java))
+                    startActivity(Intent(this, OpportunitiesListActivity::class.java))
                     true
                 }
 

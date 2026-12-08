@@ -78,7 +78,8 @@ class MoreMenuActivity : AppCompatActivity() {
 //                }
 
                 "Service\nRequest" -> {
-                    startActivity(Intent(this, ServiceRequestActivity2::class.java))
+//                    startActivity(Intent(this, ServiceRequestActivity2::class.java))
+                    startActivity(Intent(this, ServiceQulaityActivity::class.java))
                 }
 
                 "Activities" -> {

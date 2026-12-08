@@ -70,14 +70,11 @@ class CreatLeadActivity : AppCompatActivity() {
         deloitte_db = AppDatabase.getInstance(this)
         loadCustomers()
 
-        val ownerPartyId = sharedPrifrence.getOwnerPartyId()
-        val ownerName = sharedPrifrence.getOwnerName()
+        val ownerPartyId = sharedPrifrence.getAccountPartyId()
+        val ownerName = sharedPrifrence.getAccountOwnerName()
         val BUId = sharedPrifrence.getBUId()
         val BUName = sharedPrifrence.getBUName()
 
-
-        Log.d("BU_CHECK", "BUId: $BUId")
-        Log.d("BU_CHECK", "BUName: $BUName")
 
         etBusinessUnitId.setText(BUName)
 
@@ -90,7 +87,7 @@ class CreatLeadActivity : AppCompatActivity() {
         etCustomerId.isFocusable = false
 
         etCustomerId.setOnClickListener {
-            showCustomerDialog()
+            showAccount()
         }
 
         create.setOnClickListener {
@@ -363,72 +360,114 @@ class CreatLeadActivity : AppCompatActivity() {
             }
         }
     }
+    private fun showAccount() {
 
+        CoroutineScope(Dispatchers.IO).launch {
 
+            val accounts = deloitte_db.appDao().getAccounts()
 
+            val accountMap = LinkedHashMap<String, Long>()
 
+            accounts.forEach { account ->
 
+                val name = account.partyUniqueName ?: ""
 
-    private fun showCustomerDialog() {
-
-        lifecycleScope.launch {
-
-            try {
-                val (accounts, contacts) = withContext(Dispatchers.IO) {
-                    Pair(
-                        deloitte_db.appDao().getAccounts(),
-                        deloitte_db.appDao().getContacts()
-                    )
+                if (name.isNotEmpty()) {
+                    accountMap[name] = account.partyId
                 }
+            }
 
-                val customerMap = LinkedHashMap<String, Long>()
+            withContext(Dispatchers.Main) {
 
-                accounts.forEach { account ->
-                    val name = account.partyUniqueName ?: ""
+                val items = accountMap.keys.toTypedArray()
 
-                    if (name.isNotEmpty() && !customerMap.containsKey(name)) {
-                        customerMap[name] = account.partyId
+                AlertDialog.Builder(this@CreatLeadActivity)
+                    .setTitle("Select Account")
+                    .setItems(items) { dialog, which ->
+
+                        val selectedName = items[which]
+
+                        selectedPartyId = accountMap[selectedName] ?: 0L
+
+                        etCustomerId.setText(selectedName, false)
+
+                        Log.d(
+                            "SELECTED_ACCOUNT",
+                            "Name: $selectedName, PartyId: $selectedPartyId"
+                        )
+
+                        dialog.dismiss()
                     }
-                }
-
-                contacts.forEach { contact ->
-                    val name = contact.contactUniqueName ?: ""
-
-                    if (name.isNotEmpty() && !customerMap.containsKey(name)) {
-                        customerMap[name] = contact.partyId
-                    }
-                }
-
-                withContext(Dispatchers.Main) {
-
-                    // Customer names only
-                    val items = customerMap.keys.toTypedArray()
-
-                    AlertDialog.Builder(this@CreatLeadActivity)
-                        .setTitle("Select Customer")
-                        .setItems(items) { dialog, which ->
-
-                            val selectedName = items[which]
-
-                            selectedPartyId = customerMap[selectedName] ?: 0L
-
-                            etCustomerId.setText(selectedName, false)
-
-                            Log.d(
-                                "SELECTED_CUSTOMER",
-                                "Name: $selectedName, Party ID: $selectedPartyId"
-                            )
-
-                            dialog.dismiss()
-                        }
-                        .setNegativeButton("Cancel", null)
-                        .show()
-                }
-
-            } catch (e: Exception) {
-                Log.e("CUSTOMER_DIALOG", "Error loading customers", e)
+                    .setNegativeButton("Cancel", null)
+                    .show()
             }
         }
     }
+
+
+
+
+
+//    private fun showCustomerDialog() {
+//
+//        lifecycleScope.launch {
+//
+//            try {
+//                val (accounts, contacts) = withContext(Dispatchers.IO) {
+//                    Pair(
+//                        deloitte_db.appDao().getAccounts(),
+//                        deloitte_db.appDao().getContacts()
+//                    )
+//                }
+//
+//                val customerMap = LinkedHashMap<String, Long>()
+//
+//                accounts.forEach { account ->
+//                    val name = account.partyUniqueName ?: ""
+//
+//                    if (name.isNotEmpty() && !customerMap.containsKey(name)) {
+//                        customerMap[name] = account.partyId
+//                    }
+//                }
+//
+//                contacts.forEach { contact ->
+//                    val name = contact.contactUniqueName ?: ""
+//
+//                    if (name.isNotEmpty() && !customerMap.containsKey(name)) {
+//                        customerMap[name] = contact.partyId
+//                    }
+//                }
+//
+//                withContext(Dispatchers.Main) {
+//
+//                    // Customer names only
+//                    val items = customerMap.keys.toTypedArray()
+//
+//                    AlertDialog.Builder(this@CreatLeadActivity)
+//                        .setTitle("Select Customer")
+//                        .setItems(items) { dialog, which ->
+//
+//                            val selectedName = items[which]
+//
+//                            selectedPartyId = customerMap[selectedName] ?: 0L
+//
+//                            etCustomerId.setText(selectedName, false)
+//
+//                            Log.d(
+//                                "SELECTED_CUSTOMER",
+//                                "Name: $selectedName, Party ID: $selectedPartyId"
+//                            )
+//
+//                            dialog.dismiss()
+//                        }
+//                        .setNegativeButton("Cancel", null)
+//                        .show()
+//                }
+//
+//            } catch (e: Exception) {
+//                Log.e("CUSTOMER_DIALOG", "Error loading customers", e)
+//            }
+//        }
+//    }
 
 }

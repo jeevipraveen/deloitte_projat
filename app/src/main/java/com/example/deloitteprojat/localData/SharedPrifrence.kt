@@ -16,6 +16,10 @@ class SharedPrifrence(context: Context) {
 
         private const val KEY_BU_ID = "buId"
         private const val KEY_BU_NAME = "buName"
+        private const val KEY_PartyId = "PartyId"
+        private const val KEY_OwnerName = "aOwnerName"
+
+
 //        private const val KEY_TOKEN = "token"
     }
 
@@ -41,12 +45,25 @@ class SharedPrifrence(context: Context) {
             .putString(KEY_BU_NAME, buName)
             .apply()
     }
+    fun saveLoginUserAccount(PartyId: Long, OwnerName: String) {
+        sharedPreferences.edit()
+            .putString(KEY_PartyId, PartyId.toString())
+            .putString(KEY_OwnerName, OwnerName)
+            .apply()
+    }
+
+
+    fun getAccountPartyId(): String =
+        sharedPreferences.getString(KEY_PartyId, "") ?: ""
+
+    fun getAccountOwnerName(): String =
+        sharedPreferences.getString(KEY_OwnerName, "") ?: ""
 
     fun getBUId(): String =
-        sharedPreferences.getString(KEY_BU_ID, "") ?: ""
+            sharedPreferences.getString(KEY_BU_ID, "") ?: ""
 
     fun getBUName(): String =
-        sharedPreferences.getString(KEY_BU_NAME, "") ?: ""
+            sharedPreferences.getString(KEY_BU_NAME, "") ?: ""
 
 
     fun getOwnerPartyId(): String {
